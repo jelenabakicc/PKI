@@ -1,0 +1,36 @@
+<div class="home-container">
+  <header>
+    <h1>Dobrodošli u Trenuci za pamćenje</h1>
+    <div class="user-info" *ngIf="currentUser">
+      <span>{{ currentUser.name }} {{ currentUser.surname }}</span>
+      <button (click)="logout()" class="btn btn-secondary">Odjavi se</button>
+    </div>
+  </header>
+
+  <nav class="main-navigation">
+    <button (click)="navigateToEvents()" class="nav-card">
+      <h3>Pregled događaja</h3>
+      <p>Pregledajte našu ponudu događaja</p>
+    </button>
+
+    <button (click)="navigateToCart()" class="nav-card">
+      <h3>Korpa</h3>
+      <p>Vaše rezervacije</p>
+    </button>
+
+    <button (click)="navigateToNotifications()" class="nav-card">
+      <h3>Obaveštenja</h3>
+      <p>Pratite status vaših rezervacija</p>
+    </button>
+
+    <button (click)="navigateToProfile()" class="nav-card">
+      <h3>Profil</h3>
+      <p>Upravljajte vašim podacima</p>
+    </button>
+
+    <button (click)="navigateToPromotions()" class="nav-card">
+      <h3>Promocije</h3>
+      <p>Aktuelne promocije i popusti</p>
+    </button>
+  </nav>
+</div>

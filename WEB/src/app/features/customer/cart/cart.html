@@ -1,0 +1,50 @@
+<div class="cart-container">
+  <header>
+    <button (click)="goBack()" class="back-btn">← Nazad</button>
+    <h1>Korpa</h1>
+  </header>
+
+  <div class="cart-content">
+    <div *ngIf="cartItems.length === 0" class="empty-cart">
+      <p>Vaša korpa je prazna</p>
+      <button (click)="goToEvents()" class="btn btn-primary">
+        Pregledaj događaje
+      </button>
+    </div>
+
+    <div *ngIf="cartItems.length > 0" class="cart-items">
+      <div *ngFor="let item of cartItems" class="cart-item">
+        <img [src]="item.eventImageUrl" [alt]="item.eventTitle" class="item-image">
+
+        <div class="item-details">
+          <h3>{{ item.eventTitle }}</h3>
+          <p class="item-info">
+            <span>📅 {{ item.date | date:'dd.MM.yyyy' }}</span>
+            <span>👥 {{ item.guestCount }} gostiju</span>
+          </p>
+          <p class="item-price">{{ item.price }} RSD</p>
+        </div>
+
+        <button (click)="removeItem(item.id)" class="remove-btn">
+          🗑️ Ukloni
+        </button>
+      </div>
+
+      <div class="cart-summary">
+        <div class="total">
+          <span>Ukupno:</span>
+          <span class="total-price">{{ totalPrice }} RSD</span>
+        </div>
+
+        <button (click)="confirmBookings()" class="btn btn-primary">
+          Potvrdi rezervacije
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="showConfirmation" class="confirmation-message">
+      ✅ Rezervacije su uspešno poslate!
+      <p>Prebacujemo vas na obaveštenja...</p>
+    </div>
+  </div>
+</div>

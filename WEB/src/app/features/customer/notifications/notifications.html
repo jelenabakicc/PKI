@@ -1,0 +1,45 @@
+<div class="notifications-container">
+  <header>
+    <button (click)="goBack()" class="back-btn">← Nazad</button>
+    <h1>Obaveštenja</h1>
+    <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+  </header>
+
+  <div class="notifications-actions" *ngIf="notifications.length > 0">
+    <button (click)="markAllAsRead()" class="btn btn-secondary" [disabled]="unreadCount === 0">
+      Označi sve kao pročitano
+    </button>
+    <button (click)="clearAll()" class="btn btn-secondary">
+      Obriši sve
+    </button>
+  </div>
+
+  <div class="notifications-content">
+    <div *ngIf="notifications.length === 0" class="empty-notifications">
+      <p>Nemate obaveštenja</p>
+    </div>
+
+    <div *ngIf="notifications.length > 0" class="notifications-list">
+      <div
+        *ngFor="let notification of notifications"
+        class="notification-item"
+        [class.unread]="!notification.isRead"
+        (click)="markAsRead(notification.id)">
+
+        <div class="notification-icon">
+          <span *ngIf="notification.type === 'accepted'">✅</span>
+          <span *ngIf="notification.type === 'rejected'">❌</span>
+        </div>
+
+        <div class="notification-content">
+          <p class="notification-message">{{ notification.message }}</p>
+          <span class="notification-date">{{ notification.date | date:'dd.MM.yyyy HH:mm' }}</span>
+        </div>
+
+        <div class="notification-status" *ngIf="!notification.isRead">
+          <span class="new-badge">Novo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

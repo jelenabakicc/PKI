@@ -1,0 +1,85 @@
+<div class="event-details-container" *ngIf="event">
+  <header>
+    <button (click)="goBack()" class="back-btn">← Nazad</button>
+    <h1>{{ event.title }}</h1>
+  </header>
+
+  <div class="event-details">
+    <img [src]="event.imageUrl" [alt]="event.title" class="event-image">
+
+    <div class="event-info">
+      <h2>{{ event.title }}</h2>
+      <p class="description">{{ event.description }}</p>
+
+      <div class="info-row">
+        <span class="label">Cena:</span>
+        <span class="value price">{{ event.price }} RSD</span>
+      </div>
+
+      <div class="info-row">
+        <span class="label">Lokacija:</span>
+        <span class="value">{{ event.location }}</span>
+      </div>
+
+      <div class="booking-form">
+        <h3>Rezervišite događaj</h3>
+
+        <div class="form-group">
+          <label for="date">Datum:</label>
+          <input
+            type="date"
+            id="date"
+            [(ngModel)]="selectedDate"
+            class="form-control"
+            [min]="getTomorrowDate()">
+        </div>
+
+        <div class="form-group">
+          <label for="guests">Broj gostiju:</label>
+          <input
+            type="number"
+            id="guests"
+            [(ngModel)]="guestCount"
+            class="form-control"
+            min="1"
+            max="500">
+        </div>
+
+        <div class="form-group">
+          <label>Ocena:</label>
+          <div class="star-rating">
+            <span
+              *ngFor="let star of [1,2,3,4,5]"
+              class="star"
+              [class.filled]="star <= rating"
+              (click)="setRating(star)">
+              ⭐
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="comment">Komentar:</label>
+          <textarea
+            id="comment"
+            [(ngModel)]="comment"
+            class="form-control"
+            rows="3"
+            placeholder="Ostavite komentar...">
+          </textarea>
+        </div>
+
+        <button
+          (click)="addToCart()"
+          class="btn btn-primary"
+          type="button">
+          Dodaj u korpu
+        </button>
+
+        <div class="success-message" *ngIf="showSuccess">
+          ✅ Uspešno dodato u korpu!
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="promotions-container">
+  <header>
+    <button (click)="goBack()" class="back-btn">← Nazad</button>
+    <h1>Aktuelne promocije</h1>
+  </header>
+
+  <div class="promotions-content">
+    <div *ngIf="promotions.length === 0" class="empty-promotions">
+      <p>Trenutno nema aktivnih promocija</p>
+    </div>
+
+    <div *ngIf="promotions.length > 0" class="promotions-grid">
+      <div *ngFor="let promotion of promotions" class="promotion-card">
+        <div class="promotion-image-container">
+          <img [src]="promotion.imageUrl" [alt]="promotion.title" class="promotion-image">
+          <div class="discount-badge">-{{ promotion.discount }}%</div>
+        </div>
+
+        <div class="promotion-content">
+          <h3>{{ promotion.title }}</h3>
+          <p class="promotion-description">{{ promotion.description }}</p>
+
+          <div class="promotion-footer">
+            <p class="valid-until">
+              <span class="label">Važi do:</span>
+              <span class="date">{{ promotion.validUntil }}</span>
+            </p>
+            <button (click)="viewPromotion(promotion)" class="btn-apply">
+              Iskoristi promociju
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

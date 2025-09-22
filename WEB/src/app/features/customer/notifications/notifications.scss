@@ -1,0 +1,83 @@
+.notifications-container {
+  header {
+    position: relative;
+
+    .badge {
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 2rem;
+    }
+  }
+}
+
+.notifications-actions {
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.notifications-content {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &.unread {
+    background: #f0f4ff;
+    border-color: #667eea;
+  }
+
+  &:hover {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .notification-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+  }
+
+  .notification-content {
+    flex: 1;
+
+    .notification-message {
+      margin: 0 0 0.25rem;
+    }
+
+    .notification-date {
+      font-size: 0.875rem;
+      color: #666;
+    }
+  }
+
+  .new-badge {
+    background: #667eea;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+  }
+}
+
+.empty-notifications {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+}
